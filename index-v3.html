@@ -1,0 +1,1279 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kapsel - Abnehmspritze medizinisch begleitet</title>
+<meta name="description" content="Abnehmspritze in Deutschland: Medizinisch begleitetes Abnehmprogramm mit GLP-1 Wirkstoffen. Ärztlich betreut, diskret per Post geliefert." />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          kapsel: {
+            blue:   '#211e5e',
+            pink:   '#ff0d7b',
+            mid:    '#9E9DAC',
+            light:  '#f6f6f8',
+            text:   '#62626E',
+            line:   '#e7e7ec',
+          }
+        },
+        fontFamily: {
+          sans: ['Nunito','system-ui','sans-serif'],
+        },
+        boxShadow: {
+          card: '0 4px 20px -8px rgba(33,30,94,.10), 0 1px 2px rgba(33,30,94,.04)',
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Nunito', system-ui, sans-serif;
+    color: #62626E;
+    background: #ffffff;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5 { color: #211e5e; font-weight: 700; letter-spacing: -0.01em; }
+  p { line-height: 1.65; }
+
+  .btn-primary {
+    background:#ff0d7b; color:#fff; font-weight:700;
+    padding:14px 28px; border-radius:9999px;
+    transition: background .15s ease;
+  }
+  .btn-primary:hover { background:#211e5e; }
+
+  .btn-secondary {
+    border:1.5px solid #211e5e; color:#211e5e; font-weight:700;
+    padding:12.5px 26px; border-radius:9999px;
+    transition: background .15s ease, color .15s ease;
+  }
+  .btn-secondary:hover { background:#211e5e; color:#fff; }
+
+  .pill {
+    display:inline-flex; align-items:center; gap:8px;
+    padding:6px 14px; border-radius:9999px; font-size:13px; font-weight:600;
+  }
+
+  details[open] summary .chev { transform: rotate(180deg); }
+  .chev { transition: transform .2s ease; }
+
+  [data-lang="en"] .de { display:none; }
+  [data-lang="de"] .en { display:none; }
+
+  .expert-photo {
+    width:100%; aspect-ratio: 1 / 1; object-fit: cover;
+    border-radius: 16px;
+    background:#f6f6f8;
+  }
+
+  /* ─── Team carousel ─── */
+  .team-track { scrollbar-width: none; -ms-overflow-style: none; }
+  .team-track::-webkit-scrollbar { display: none; }
+  .team-card { flex: 0 0 85%; max-width: 85%; }
+  @media (min-width: 768px) {
+    .team-card { flex: 0 0 calc((100% - 3rem) / 3); max-width: calc((100% - 3rem) / 3); }
+  }
+  .carousel-arrow {
+    position: absolute; top: calc(50% - 28px); transform: translateY(-50%);
+    width: 48px; height: 48px; border-radius: 9999px;
+    background: #ffffff; color: #211e5e;
+    border: 1.5px solid #e7e7ec;
+    box-shadow: 0 4px 14px rgba(33,30,94,.12);
+    display: grid; place-items: center;
+    z-index: 10; cursor: pointer;
+    transition: all .15s ease;
+  }
+  .carousel-arrow:hover { background: #211e5e; color: #fff; border-color: #211e5e; }
+  .carousel-prev { left: -24px; }
+  .carousel-next { right: -24px; }
+  @media (max-width: 900px) {
+    .carousel-arrow { display: none; }
+  }
+
+  /* ─── Weight-loss slider ─── */
+  .kapsel-slider {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 6px; border-radius: 3px;
+    background: #e7e7ec; outline: none;
+  }
+  .kapsel-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #ff0d7b; cursor: pointer;
+    border: 3px solid #fff;
+    box-shadow: 0 3px 10px rgba(255,13,123,.45);
+  }
+  .kapsel-slider::-moz-range-thumb {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #ff0d7b; cursor: pointer;
+    border: 3px solid #fff;
+    box-shadow: 0 3px 10px rgba(255,13,123,.45);
+  }
+  .unit-toggle { display: inline-flex; background: #f6f6f8; border-radius: 9999px; padding: 3px; gap: 2px; }
+  .unit-btn { border: 0; cursor: pointer; padding: 6px 14px; border-radius: 9999px;
+    background: transparent; font-weight: 700; font-size: 12px;
+    color: #62626E; transition: all .15s ease; }
+  .unit-btn.active { background: #fff; color: #211e5e; box-shadow: 0 2px 6px rgba(33,30,94,.08); }
+</style>
+</head>
+<body data-lang="de" class="antialiased">
+
+<!-- ═══════════════════════════════════════════════
+     ANNOUNCEMENT BAR
+     ═══════════════════════════════════════════════ -->
+<div class="bg-kapsel-blue text-white text-sm">
+  <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-2">
+      <span class="de"><b>20 € Rabatt auf die Rezeptgebühr</b> mit Code <b class="font-mono bg-white/10 px-2 py-0.5 rounded">tz65t6</b> · Deutschlands interdisziplinärer GLP-1-Arzt- und Apothekenservice</span>
+      <span class="en"><b>€20 off the prescription fee</b> with code <b class="font-mono bg-white/10 px-2 py-0.5 rounded">tz65t6</b> · Germany's interdisciplinary GLP-1 doctor & pharmacy service</span>
+    </div>
+    <div class="flex items-center gap-3 text-xs">
+      <button onclick="setLang('de')" class="lang-btn opacity-60 hover:opacity-100" data-l="de">DE</button>
+      <span class="opacity-40">/</span>
+      <button onclick="setLang('en')" class="lang-btn opacity-60 hover:opacity-100" data-l="en">EN</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     HEADER / NAV
+     ═══════════════════════════════════════════════ -->
+<header class="sticky top-0 z-40 bg-white border-b border-kapsel-line">
+  <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2.5">
+      <!-- Plus marque: pink top-left, navy bottom-right -->
+      <svg width="32" height="32" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="14"  width="24" height="12" rx="6" fill="#ff0d7b"/>
+        <rect x="14" y="2"  width="12" height="24" rx="6" fill="#ff0d7b"/>
+        <rect x="14" y="14" width="24" height="12" rx="6" fill="#211e5e"/>
+        <rect x="14" y="14" width="12" height="24" rx="6" fill="#211e5e"/>
+      </svg>
+      <span class="font-sans font-extrabold text-xl text-kapsel-blue">kapsel</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-kapsel-blue">
+      <a href="#so-funktionierts" class="hover:text-kapsel-pink de">So funktioniert es</a>
+      <a href="#so-funktionierts" class="hover:text-kapsel-pink en">How it works</a>
+      <a href="#wissenschaft" class="hover:text-kapsel-pink de">Wissenschaft</a>
+      <a href="#wissenschaft" class="hover:text-kapsel-pink en">The science</a>
+      <a href="#team" class="hover:text-kapsel-pink de">Unser Team</a>
+      <a href="#team" class="hover:text-kapsel-pink en">Our team</a>
+      <a href="#faq" class="hover:text-kapsel-pink">FAQ</a>
+    </nav>
+    <a href="#bmi" class="btn-primary text-sm">
+      <span class="de">Bin ich geeignet?</span>
+      <span class="en">Am I eligible?</span>
+    </a>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+     ═══════════════════════════════════════════════ -->
+<section class="bg-white">
+  <div class="max-w-7xl mx-auto px-4 pt-14 pb-20 md:pt-20 md:pb-24 grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <div class="pill bg-kapsel-light text-kapsel-blue mb-5">
+        <span class="w-2 h-2 rounded-full bg-kapsel-pink"></span>
+        <span class="de">Interdisziplinäres Team · in Deutschland approbiert</span>
+        <span class="en">Interdisciplinary team · licensed in Germany</span>
+      </div>
+
+      <h1 class="text-4xl md:text-6xl leading-[1.05] mb-6">
+        <span class="de">Mehr als ein Rezept. <span class="text-kapsel-pink">Ein echter Arzt- und Apothekenservice - nur online.</span></span>
+        <span class="en">More than a prescription. <span class="text-kapsel-pink">A real doctor & pharmacy service - online.</span></span>
+      </h1>
+
+      <p class="text-lg md:text-xl text-kapsel-text max-w-xl mb-8">
+        <span class="de">Deutschlands <b class="text-kapsel-blue">interdisziplinärer Online Arzt- und Apothekenservice</b> für Abnehmspritzen: Ärzt:innen, Apotheker:innen, Ernährungsfachleute und Verhaltens­therapie in einem Team. Wegovy und Mounjaro, ärztlich geprüft, von einer Versandapotheke geliefert.</span>
+        <span class="en">Germany's <b class="text-kapsel-blue">interdisciplinary online doctor & pharmacy service</b> for weight loss jabs: physicians, pharmacists, dietitians and a CBT therapist on one team. Wegovy and Mounjaro, doctor-reviewed, dispensed by a pharmacy.</span>
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-3 mb-8">
+        <a href="#bmi" class="btn-primary text-center">
+          <span class="de">Bin ich geeignet? →</span>
+          <span class="en">Am I eligible? →</span>
+        </a>
+        <a href="#preise" class="btn-secondary text-center">
+          <span class="de">Preise ansehen</span>
+          <span class="en">See pricing</span>
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-kapsel-text">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-kapsel-pink" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <span class="de">Bestellung in 24-48 h geprüft</span><span class="en">Order checked within 24-48 h</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-kapsel-pink" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <span class="de">Diskrete Lieferung</span><span class="en">Discreet delivery</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-kapsel-pink" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <span class="de">Unbegrenzte ärztliche Betreuung</span><span class="en">Unlimited clinical support</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero side card -->
+    <div>
+      <div class="bg-white rounded-3xl shadow-card p-6 md:p-8 border border-kapsel-line">
+        <div class="flex items-center justify-between mb-5">
+          <div class="text-xs uppercase tracking-wider text-kapsel-text font-bold">
+            <span class="de">Verfügbare Medikamente</span>
+            <span class="en">Available medications</span>
+          </div>
+          <span class="pill bg-kapsel-light text-kapsel-blue text-xs">
+            <span class="de">Alle auf Lager</span><span class="en">All in stock</span>
+          </span>
+        </div>
+
+        <div class="space-y-2 mb-5">
+          <div class="flex items-center justify-between p-3 rounded-xl bg-kapsel-light relative">
+            <span class="absolute -top-2 right-3 pill bg-kapsel-pink text-white text-[10px] px-2 py-0.5">
+              <span class="de">Am beliebtesten</span><span class="en">Most popular</span>
+            </span>
+            <div>
+              <div class="text-[11px] text-kapsel-mid">Novo Nordisk</div>
+              <div class="font-bold text-kapsel-blue">Wegovy <span class="text-xs text-kapsel-text font-normal">(Semaglutid)</span></div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-kapsel-mid de">ab · tz65t6 auf Rezeptgebühr</div>
+              <div class="text-[11px] text-kapsel-mid en">from · tz65t6 off Rx fee</div>
+              <div class="flex items-baseline gap-1.5 justify-end">
+                <span class="font-extrabold text-kapsel-pink">149 €</span>
+                <span class="line-through text-kapsel-mid text-xs">169 €</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-kapsel-light">
+            <div>
+              <div class="text-[11px] text-kapsel-mid">Eli Lilly</div>
+              <div class="font-bold text-kapsel-blue">Mounjaro <span class="text-xs text-kapsel-text font-normal">(Tirzepatid)</span></div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-kapsel-mid de">ab · tz65t6 auf Rezeptgebühr</div>
+              <div class="text-[11px] text-kapsel-mid en">from · tz65t6 off Rx fee</div>
+              <div class="flex items-baseline gap-1.5 justify-end">
+                <span class="font-extrabold text-kapsel-pink">186 €</span>
+                <span class="line-through text-kapsel-mid text-xs">206 €</span>
+              </div>
+            </div>
+          </div>
+          <div class="text-[11px] text-kapsel-mid text-center pt-1">
+            <span class="de">+ 32 € Rezeptgebühr · 4,50 € Versand · alle EMA-zugelassen</span>
+            <span class="en">+ €32 prescription fee · €4.50 shipping · all EMA-approved</span>
+          </div>
+        </div>
+
+        <div class="space-y-3 mb-6">
+          <div class="flex items-start gap-3">
+            <div class="w-6 h-6 rounded-full bg-kapsel-light grid place-items-center flex-shrink-0 mt-0.5">
+              <svg class="w-3.5 h-3.5 text-kapsel-pink" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <div>
+              <div class="font-bold text-kapsel-blue text-sm de">Ärztliche Verschreibung inklusive</div>
+              <div class="font-bold text-kapsel-blue text-sm en">Doctor's prescription included</div>
+              <div class="text-xs text-kapsel-text de">Geprüft von zugelassenen Ärzt:innen in Deutschland</div>
+              <div class="text-xs text-kapsel-text en">Reviewed by licensed German physicians</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-6 h-6 rounded-full bg-kapsel-light grid place-items-center flex-shrink-0 mt-0.5">
+              <svg class="w-3.5 h-3.5 text-kapsel-pink" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <div>
+              <div class="font-bold text-kapsel-blue text-sm de">GLP-1 Wirkstoff (Semaglutid / Tirzepatid)</div>
+              <div class="font-bold text-kapsel-blue text-sm en">GLP-1 treatment (semaglutide / tirzepatide)</div>
+              <div class="text-xs text-kapsel-text de">In der Apotheke zubereitet, express zu Ihnen</div>
+              <div class="text-xs text-kapsel-text en">Prepared in pharmacy, express delivery</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-6 h-6 rounded-full bg-kapsel-light grid place-items-center flex-shrink-0 mt-0.5">
+              <svg class="w-3.5 h-3.5 text-kapsel-pink" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <div>
+              <div class="font-bold text-kapsel-blue text-sm de">Laufende Betreuung im Chat</div>
+              <div class="font-bold text-kapsel-blue text-sm en">Ongoing support in chat</div>
+              <div class="text-xs text-kapsel-text de">Jederzeit Fragen stellen - Antwort vom Team</div>
+              <div class="text-xs text-kapsel-text en">Ask anytime - get answers from the team</div>
+            </div>
+          </div>
+        </div>
+
+        <a href="#bmi" class="btn-primary w-full block text-center">
+          <span class="de">Bin ich geeignet? - in 60 s →</span>
+          <span class="en">Am I eligible? - in 60 s →</span>
+        </a>
+
+        <div class="flex items-center justify-center gap-4 mt-5 text-xs text-kapsel-text">
+          <span class="de">Kostenlos</span><span class="en">Free</span>
+          <span>•</span>
+          <span class="de">Unverbindlich</span><span class="en">No commitment</span>
+          <span>•</span>
+          <span class="de">60 s</span><span class="en">60 s</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     STATS BAR
+     ═══════════════════════════════════════════════ -->
+<section class="border-y border-kapsel-line bg-kapsel-light">
+  <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+    <div>
+      <div class="text-3xl md:text-4xl font-extrabold text-kapsel-blue">9</div>
+      <div class="text-sm text-kapsel-text mt-1 de">Fachkräfte in Ihrem Behandlungsteam</div>
+      <div class="text-sm text-kapsel-text mt-1 en">specialists on your care team</div>
+    </div>
+    <div>
+      <div class="text-3xl md:text-4xl font-extrabold text-kapsel-blue">24-48 h</div>
+      <div class="text-sm text-kapsel-text mt-1 de">bis Ihre Bestellung ärztlich geprüft ist</div>
+      <div class="text-sm text-kapsel-text mt-1 en">until your order is doctor-checked</div>
+    </div>
+    <div>
+      <div class="text-3xl md:text-4xl font-extrabold text-kapsel-blue">4,80 / 5</div>
+      <div class="flex items-center justify-center gap-0.5 mt-1">
+        <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09L5.245 11.545.49 7.41l6.56-.955L10 .5l2.95 5.955 6.56.955-4.755 4.135 1.123 6.545z"/></svg>
+        <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09L5.245 11.545.49 7.41l6.56-.955L10 .5l2.95 5.955 6.56.955-4.755 4.135 1.123 6.545z"/></svg>
+        <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09L5.245 11.545.49 7.41l6.56-.955L10 .5l2.95 5.955 6.56.955-4.755 4.135 1.123 6.545z"/></svg>
+        <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09L5.245 11.545.49 7.41l6.56-.955L10 .5l2.95 5.955 6.56.955-4.755 4.135 1.123 6.545z"/></svg>
+        <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09L5.245 11.545.49 7.41l6.56-.955L10 .5l2.95 5.955 6.56.955-4.755 4.135 1.123 6.545z"/></svg>
+      </div>
+      <a href="https://www.trustedshops.de/bewertung/info_X8018C63557D6FD887254533C44297C7F.html" target="_blank" rel="noopener" class="text-sm text-kapsel-text mt-1 de block hover:text-kapsel-pink"><b>Trusted Shops</b> - 4.551 Bewertungen</a>
+      <a href="https://www.trustedshops.de/bewertung/info_X8018C63557D6FD887254533C44297C7F.html" target="_blank" rel="noopener" class="text-sm text-kapsel-text mt-1 en block hover:text-kapsel-pink"><b>Trusted Shops</b> - 4,551 reviews</a>
+    </div>
+    <div>
+      <div class="text-3xl md:text-4xl font-extrabold text-kapsel-blue de">Inklusive</div>
+      <div class="text-3xl md:text-4xl font-extrabold text-kapsel-blue en">Included</div>
+      <div class="text-sm text-kapsel-text mt-1 de">kostenlose Ernährungsberatung</div>
+      <div class="text-sm text-kapsel-text mt-1 en">free nutritional consultation</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     BMI CALCULATOR
+     ═══════════════════════════════════════════════ -->
+<section class="py-20 bg-white">
+  <div class="max-w-5xl mx-auto px-4">
+    <div class="text-center mb-10">
+      <div class="pill bg-kapsel-light text-kapsel-blue mb-4">
+        <span class="de">Schritt 1 · BMI berechnen</span>
+        <span class="en">Step 1 · Calculate BMI</span>
+      </div>
+      <h2 class="text-3xl md:text-5xl mb-4">
+        <span class="de">Bin ich geeignet für die Behandlung?</span>
+        <span class="en">Am I eligible for treatment?</span>
+      </h2>
+      <p class="text-lg text-kapsel-text max-w-2xl mx-auto">
+        <span class="de">Berechnen Sie in zehn Sekunden Ihren BMI und sehen Sie, ob die Abnehmspritze für Sie in Frage kommt.</span>
+        <span class="en">Calculate your BMI in ten seconds to see if a GLP-1 treatment may be right for you.</span>
+      </p>
+    </div>
+
+    <div class="bg-white rounded-3xl shadow-card p-6 md:p-10 border border-kapsel-line">
+      <div class="grid md:grid-cols-2 gap-8">
+        <div>
+          <label class="block text-sm font-bold text-kapsel-blue mb-2">
+            <span class="de">Körpergröße (cm)</span><span class="en">Height (cm)</span>
+          </label>
+          <input id="height" type="number" value="170" min="120" max="220"
+                 class="w-full px-5 py-4 rounded-xl border border-kapsel-line focus:border-kapsel-pink focus:ring-2 focus:ring-kapsel-pink/20 outline-none text-lg font-bold text-kapsel-blue" />
+
+          <label class="block text-sm font-bold text-kapsel-blue mb-2 mt-5">
+            <span class="de">Gewicht (kg)</span><span class="en">Weight (kg)</span>
+          </label>
+          <input id="weight" type="number" value="85" min="40" max="250"
+                 class="w-full px-5 py-4 rounded-xl border border-kapsel-line focus:border-kapsel-pink focus:ring-2 focus:ring-kapsel-pink/20 outline-none text-lg font-bold text-kapsel-blue" />
+
+          <button onclick="calcBmi()" class="btn-primary w-full mt-6">
+            <span class="de">BMI berechnen</span><span class="en">Calculate BMI</span>
+          </button>
+        </div>
+
+        <div class="bg-kapsel-light rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-sm text-kapsel-text mb-1 de">Ihr BMI</div>
+            <div class="text-sm text-kapsel-text mb-1 en">Your BMI</div>
+            <div class="flex items-baseline gap-3">
+              <span id="bmiValue" class="text-6xl font-extrabold text-kapsel-blue">29,4</span>
+              <span id="bmiCat" class="pill bg-kapsel-pink/10 text-kapsel-pink">Übergewicht</span>
+            </div>
+            <p id="bmiMsg" class="text-sm text-kapsel-text mt-4">
+              Ihr BMI liegt im Bereich, in dem eine GLP-1 Behandlung medizinisch sinnvoll sein kann. Starten Sie die Beratung für eine persönliche Einschätzung.
+            </p>
+          </div>
+          <a href="#start" class="btn-primary text-center block mt-6">
+            <span class="de">Eignung jetzt prüfen</span><span class="en">Check eligibility</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     HOW IT WORKS - 3 STEPS
+     ═══════════════════════════════════════════════ -->
+<section id="so-funktionierts" class="py-20 bg-kapsel-light">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <div class="pill bg-white text-kapsel-blue border border-kapsel-line mb-4">
+        <span class="de">So funktioniert es</span><span class="en">How it works</span>
+      </div>
+      <h2 class="text-3xl md:text-5xl mb-4">
+        <span class="de">In drei einfachen Schritten zum Wunschgewicht</span>
+        <span class="en">Three simple steps to your goal weight</span>
+      </h2>
+      <p class="text-lg text-kapsel-text">
+        <span class="de">Kein Arztbesuch. Keine Apotheke. Keine Warteschlange.</span>
+        <span class="en">No GP visit. No pharmacy queue. No waiting.</span>
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-3xl p-8 border border-kapsel-line">
+        <img src="https://framerusercontent.com/images/66MmHPi2cdN1teexUUHjNbNRUGc.png" alt="Schritt 1" class="w-full aspect-[4/3] object-cover rounded-2xl mb-5 bg-kapsel-light" loading="lazy" />
+        <div class="w-12 h-12 rounded-xl bg-kapsel-pink text-white grid place-items-center font-extrabold text-xl mb-5">1</div>
+        <h3 class="text-xl mb-2 de">Beratung ausfüllen</h3>
+        <h3 class="text-xl mb-2 en">Complete consultation</h3>
+        <p class="text-kapsel-text text-sm de">Fünf Minuten online. Teilen Sie uns Ihre Krankengeschichte und Ihre Abnehmziele mit - sicher und verschlüsselt.</p>
+        <p class="text-kapsel-text text-sm en">Five minutes online. Share your medical history and weight loss goals - secure and encrypted.</p>
+      </div>
+      <div class="bg-white rounded-3xl p-8 border border-kapsel-line">
+        <img src="https://framerusercontent.com/images/EmnMPQv7sbPGd7ElZ22qtQc318.png" alt="Schritt 2" class="w-full aspect-[4/3] object-cover rounded-2xl mb-5 bg-kapsel-light" loading="lazy" />
+        <div class="w-12 h-12 rounded-xl bg-kapsel-pink text-white grid place-items-center font-extrabold text-xl mb-5">2</div>
+        <h3 class="text-xl mb-2 de">Ärztliche Prüfung</h3>
+        <h3 class="text-xl mb-2 en">Doctor's review</h3>
+        <p class="text-kapsel-text text-sm de">Innerhalb von 24-48 h prüft ein:e deutsche:r Ärzt:in Ihre Bestellung und stellt bei Eignung ein Rezept aus.</p>
+        <p class="text-kapsel-text text-sm en">Within 24-48 h a German doctor reviews your order and issues a prescription if appropriate.</p>
+      </div>
+      <div class="bg-white rounded-3xl p-8 border border-kapsel-line">
+        <img src="https://framerusercontent.com/images/W18oixUkuWVp60OCipr5HB687M.png" alt="Schritt 3" class="w-full aspect-[4/3] object-cover rounded-2xl mb-5 bg-kapsel-light" loading="lazy" />
+        <div class="w-12 h-12 rounded-xl bg-kapsel-pink text-white grid place-items-center font-extrabold text-xl mb-5">3</div>
+        <h3 class="text-xl mb-2 de">Diskret geliefert</h3>
+        <h3 class="text-xl mb-2 en">Discreetly delivered</h3>
+        <p class="text-kapsel-text text-sm de">Ihr Medikament wird gekühlt und neutral verpackt direkt zu Ihnen nach Hause gesendet - inkl. Anwendungsvideo.</p>
+        <p class="text-kapsel-text text-sm en">Your medication arrives refrigerated in neutral packaging - includes a how-to video.</p>
+      </div>
+    </div>
+
+    <div class="text-center mt-12">
+      <a href="#bmi" class="btn-primary inline-block">
+        <span class="de">Bin ich geeignet? →</span>
+        <span class="en">Am I eligible? →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     USP - WHAT'S INCLUDED
+     ═══════════════════════════════════════════════ -->
+<section class="py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <div class="pill bg-kapsel-pink/10 text-kapsel-pink mb-4">
+        <span class="de">Bei jeder Bestellung inklusive</span><span class="en">Included with every order</span>
+      </div>
+      <h2 class="text-3xl md:text-5xl mb-4">
+        <span class="de">Mehr als nur die Abnehmspritze</span>
+        <span class="en">More than just the weight loss jab</span>
+      </h2>
+      <p class="text-lg text-kapsel-text">
+        <span class="de">Ihr Ergebnis hängt nicht nur vom Wirkstoff ab. Deshalb gehört bei Kapsel immer ein komplettes Begleitprogramm dazu - kostenlos.</span>
+        <span class="en">Your results don't depend on the medication alone. That's why every Kapsel order comes with a complete support programme - free of charge.</span>
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="bg-kapsel-light rounded-3xl p-7 border border-kapsel-line">
+        <div class="w-12 h-12 rounded-xl bg-kapsel-pink text-white grid place-items-center mb-4">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        </div>
+        <h3 class="text-xl mb-2 de">Kostenlose Ernährungsberatung</h3>
+        <h3 class="text-xl mb-2 en">Free nutritional consultation</h3>
+        <p class="text-sm text-kapsel-text de">1:1-Gespräch mit unseren Ernährungsfachleuten - klären Sie Ihre Fragen, bevor Sie starten.</p>
+        <p class="text-sm text-kapsel-text en">1:1 chat with our nutrition experts - get your questions answered before you start.</p>
+      </div>
+      <div class="bg-kapsel-light rounded-3xl p-7 border border-kapsel-line">
+        <div class="w-12 h-12 rounded-xl bg-kapsel-pink text-white grid place-items-center mb-4">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        </div>
+        <h3 class="text-xl mb-2 de">Individuell zugeschnittene Ernährungspläne</h3>
+        <h3 class="text-xl mb-2 en">Individually tailored nutrition plans</h3>
+        <p class="text-sm text-kapsel-text de">Ein Plan, der zu Ihrem Alltag, Ihren Zielen und Ihrer Abnehmspritze passt - nicht von der Stange.</p>
+        <p class="text-sm text-kapsel-text en">A plan that fits your life, your goals and your weight loss jab - not off the shelf.</p>
+      </div>
+      <div class="bg-kapsel-light rounded-3xl p-7 border border-kapsel-line">
+        <div class="w-12 h-12 rounded-xl bg-kapsel-pink text-white grid place-items-center mb-4">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </div>
+        <h3 class="text-xl mb-2 de">Zugang zu unserer Abnehm-Plattform</h3>
+        <h3 class="text-xl mb-2 en">Access to our weight management platform</h3>
+        <p class="text-sm text-kapsel-text de">Tracken Sie Gewicht, Symptome und Fortschritt - Ihr Team sieht alles in Echtzeit.</p>
+        <p class="text-sm text-kapsel-text en">Track weight, symptoms and progress - your team sees everything in real time.</p>
+      </div>
+      <div class="bg-kapsel-light rounded-3xl p-7 border border-kapsel-line">
+        <div class="w-12 h-12 rounded-xl bg-kapsel-pink text-white grid place-items-center mb-4">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        </div>
+        <h3 class="text-xl mb-2 de">Exklusive Abnehm-Facebook-Gruppe</h3>
+        <h3 class="text-xl mb-2 en">Exclusive weight management Facebook group</h3>
+        <p class="text-sm text-kapsel-text de">Tauschen Sie sich mit anderen Kapsel-Patient:innen aus - nur für unsere Community.</p>
+        <p class="text-sm text-kapsel-text en">Share and learn with other Kapsel patients - for our community only.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     RESULTS TIMELINE
+     ═══════════════════════════════════════════════ -->
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="max-w-3xl mx-auto text-center mb-14">
+      <div class="pill bg-kapsel-light text-kapsel-blue mb-4">
+        <span class="de">Realistische Erwartungen</span><span class="en">Realistic expectations</span>
+      </div>
+      <h2 class="text-3xl md:text-5xl mb-4">
+        <span class="de">Was Sie über die Monate erwarten können</span>
+        <span class="en">What to expect month by month</span>
+      </h2>
+      <p class="text-lg text-kapsel-text">
+        <span class="de">Durchschnittliche Ergebnisse von Patient:innen unter GLP-1 Behandlung*</span>
+        <span class="en">Average results for patients on GLP-1 treatment*</span>
+      </p>
+    </div>
+
+    <!-- Weight-loss slider -->
+    <div class="bg-white rounded-3xl border border-kapsel-line shadow-card p-6 md:p-8 mb-12 max-w-3xl mx-auto">
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+        <div>
+          <h3 class="text-xl mb-1 de">Wie viel könnten Sie abnehmen?</h3>
+          <h3 class="text-xl mb-1 en">How much could you lose?</h3>
+          <p class="text-sm text-kapsel-text de">Bewegen Sie den Regler auf Ihr Startgewicht.</p>
+          <p class="text-sm text-kapsel-text en">Drag the slider to your start weight.</p>
+        </div>
+        <div class="unit-toggle">
+          <button type="button" id="unit-kg" onclick="setUnit('kg')" class="unit-btn active">kg</button>
+          <button type="button" id="unit-lb" onclick="setUnit('lb')" class="unit-btn">lbs</button>
+        </div>
+      </div>
+
+      <input type="range" id="weight-slider" min="40" max="200" step="1" value="80" class="kapsel-slider mb-3" aria-label="Start weight" />
+
+      <div class="text-center text-3xl font-extrabold text-kapsel-blue mb-6" id="current-weight">80 kg</div>
+
+      <div class="border-t border-kapsel-line pt-5 grid grid-cols-3 gap-3 text-center">
+        <div>
+          <div class="text-[10px] text-kapsel-text font-bold uppercase tracking-wider mb-1 de">Zielgewicht</div>
+          <div class="text-[10px] text-kapsel-text font-bold uppercase tracking-wider mb-1 en">Target weight</div>
+          <div class="text-2xl font-extrabold text-kapsel-blue" id="target-weight">64,0 kg</div>
+        </div>
+        <div class="border-x border-kapsel-line">
+          <div class="text-[10px] text-kapsel-text font-bold uppercase tracking-wider mb-1 de">Verlust</div>
+          <div class="text-[10px] text-kapsel-text font-bold uppercase tracking-wider mb-1 en">You lose</div>
+          <div class="text-2xl font-extrabold text-kapsel-pink" id="weight-loss">16,0 kg</div>
+        </div>
+        <div>
+          <div class="text-[10px] text-kapsel-text font-bold uppercase tracking-wider mb-1 de">Zeitraum</div>
+          <div class="text-[10px] text-kapsel-text font-bold uppercase tracking-wider mb-1 en">Timeframe</div>
+          <div class="text-2xl font-extrabold text-kapsel-blue de">12 Monate</div>
+          <div class="text-2xl font-extrabold text-kapsel-blue en">12 months</div>
+        </div>
+      </div>
+
+      <p class="text-xs text-kapsel-mid mt-4">
+        <span class="de">* Basierend auf einem durchschnittlichen Gewichtsverlust von 20 % nach 12 Monaten. Individuelle Ergebnisse variieren.</span>
+        <span class="en">* Based on an average 20 % weight loss at 12 months. Individual results vary.</span>
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-4 gap-4">
+      <div class="bg-kapsel-light rounded-2xl p-6 border border-kapsel-line">
+        <div class="text-kapsel-text text-sm font-bold de">Monat 1</div>
+        <div class="text-kapsel-text text-sm font-bold en">Month 1</div>
+        <div class="text-4xl font-extrabold text-kapsel-blue my-3">−5 %</div>
+        <p class="text-sm text-kapsel-text de">Appetit spürbar reduziert, erste Kilos weg.</p>
+        <p class="text-sm text-kapsel-text en">Noticeable appetite drop, first kilos gone.</p>
+      </div>
+      <div class="bg-kapsel-light rounded-2xl p-6 border border-kapsel-line">
+        <div class="text-kapsel-text text-sm font-bold de">Monat 3</div>
+        <div class="text-kapsel-text text-sm font-bold en">Month 3</div>
+        <div class="text-4xl font-extrabold text-kapsel-blue my-3">−10 %</div>
+        <p class="text-sm text-kapsel-text de">Konstante Abnahme, neue Gewohnheiten etabliert.</p>
+        <p class="text-sm text-kapsel-text en">Steady loss, new habits forming.</p>
+      </div>
+      <div class="bg-kapsel-light rounded-2xl p-6 border border-kapsel-line">
+        <div class="text-kapsel-text text-sm font-bold de">Monat 6</div>
+        <div class="text-kapsel-text text-sm font-bold en">Month 6</div>
+        <div class="text-4xl font-extrabold text-kapsel-blue my-3">−15 %</div>
+        <p class="text-sm text-kapsel-text de">Deutlich sichtbarer Fortschritt, mehr Energie.</p>
+        <p class="text-sm text-kapsel-text en">Visible progress, more energy.</p>
+      </div>
+      <div class="bg-kapsel-pink text-white rounded-2xl p-6">
+        <span class="pill bg-white/20 text-white text-[10px] uppercase tracking-wider mb-2">
+          <span class="de">Ziel</span><span class="en">Goal</span>
+        </span>
+        <div class="text-white/90 text-sm font-bold mt-2 de">Monat 12</div>
+        <div class="text-white/90 text-sm font-bold mt-2 en">Month 12</div>
+        <div class="text-4xl font-extrabold text-white my-3">−20 %</div>
+        <p class="text-sm text-white/95 de">Wunschgewicht in Reichweite, nachhaltig.</p>
+        <p class="text-sm text-white/95 en">Goal weight in reach, sustainable.</p>
+      </div>
+    </div>
+
+    <p class="text-xs text-kapsel-mid mt-8 text-center max-w-3xl mx-auto">
+      <span class="de">*Individuelle Ergebnisse variieren. Basierend auf klinischen Studien zu Semaglutid und Tirzepatid in Kombination mit Ernährungs- und Bewegungsempfehlungen.</span>
+      <span class="en">*Individual results vary. Based on clinical trials of semaglutide and tirzepatide combined with dietary and exercise guidance.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     PATIENT TESTIMONIALS
+     ═══════════════════════════════════════════════ -->
+<section class="py-20 bg-kapsel-light">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <div class="pill bg-white text-kapsel-blue border border-kapsel-line mb-4">
+        <span class="de">Echte Geschichten</span><span class="en">Real stories</span>
+      </div>
+      <h2 class="text-3xl md:text-5xl mb-4">
+        <span class="de">Patient:innen, die ihr Ziel erreicht haben</span>
+        <span class="en">Patients who reached their goal</span>
+      </h2>
+      <div class="flex items-center justify-center gap-2 text-sm text-kapsel-text">
+        <div class="flex gap-0.5">
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09L5.245 11.545.49 7.41l6.56-.955L10 .5l2.95 5.955 6.56.955-4.755 4.135 1.123 6.545z"/></svg>
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09L5.245 11.545.49 7.41l6.56-.955L10 .5l2.95 5.955 6.56.955-4.755 4.135 1.123 6.545z"/></svg>
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09L5.245 11.545.49 7.41l6.56-.955L10 .5l2.95 5.955 6.56.955-4.755 4.135 1.123 6.545z"/></svg>
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09L5.245 11.545.49 7.41l6.56-.955L10 .5l2.95 5.955 6.56.955-4.755 4.135 1.123 6.545z"/></svg>
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09L5.245 11.545.49 7.41l6.56-.955L10 .5l2.95 5.955 6.56.955-4.755 4.135 1.123 6.545z"/></svg>
+        </div>
+        <span class="de"><b>4,80 / 5</b> aus 4.551 Bewertungen · <a href="https://www.trustedshops.de/bewertung/info_X8018C63557D6FD887254533C44297C7F.html" target="_blank" rel="noopener" class="text-kapsel-pink font-bold hover:underline">Trusted Shops →</a></span>
+        <span class="en"><b>4.80 / 5</b> from 4,551 reviews · <a href="https://www.trustedshops.de/bewertung/info_X8018C63557D6FD887254533C44297C7F.html" target="_blank" rel="noopener" class="text-kapsel-pink font-bold hover:underline">Trusted Shops →</a></span>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="bg-white rounded-3xl p-7 border border-kapsel-line">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-12 h-12 rounded-full bg-kapsel-blue grid place-items-center text-white font-bold">LK</div>
+          <div>
+            <div class="font-bold text-kapsel-blue">Lena K.</div>
+            <div class="text-xs text-kapsel-text de">Hamburg · 34 Jahre</div>
+            <div class="text-xs text-kapsel-text en">Hamburg · age 34</div>
+          </div>
+          <span class="ml-auto pill bg-kapsel-pink/10 text-kapsel-pink">−12 kg</span>
+        </div>
+        <p class="text-sm text-kapsel-text de">„Nach drei fehlgeschlagenen Diäten war Kapsel endlich der Durchbruch. Die Beratung war unkompliziert, und schon nach einer Woche merkte ich, dass mein Hunger wie abgeschaltet war."</p>
+        <p class="text-sm text-kapsel-text en">"After three failed diets, Kapsel was the breakthrough. The consultation was easy, and within a week my hunger felt switched off."</p>
+      </article>
+      <article class="bg-white rounded-3xl p-7 border border-kapsel-line">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-12 h-12 rounded-full bg-kapsel-pink grid place-items-center text-white font-bold">MS</div>
+          <div>
+            <div class="font-bold text-kapsel-blue">Michael S.</div>
+            <div class="text-xs text-kapsel-text de">München · 48 Jahre</div>
+            <div class="text-xs text-kapsel-text en">Munich · age 48</div>
+          </div>
+          <span class="ml-auto pill bg-kapsel-pink/10 text-kapsel-pink">−19 kg</span>
+        </div>
+        <p class="text-sm text-kapsel-text de">„Als berufstätiger Vater hatte ich keine Zeit für Arzttermine. Bei Kapsel lief alles von zu Hause - und die ärztliche Betreuung war jederzeit erreichbar."</p>
+        <p class="text-sm text-kapsel-text en">"As a working dad I had no time for appointments. With Kapsel everything was from home - and the doctors were always reachable."</p>
+      </article>
+      <article class="bg-white rounded-3xl p-7 border border-kapsel-line">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-12 h-12 rounded-full bg-kapsel-blue grid place-items-center text-white font-bold">SB</div>
+          <div>
+            <div class="font-bold text-kapsel-blue">Sarah B.</div>
+            <div class="text-xs text-kapsel-text de">Berlin · 41 Jahre</div>
+            <div class="text-xs text-kapsel-text en">Berlin · age 41</div>
+          </div>
+          <span class="ml-auto pill bg-kapsel-pink/10 text-kapsel-pink">−25 kg</span>
+        </div>
+        <p class="text-sm text-kapsel-text de">„Nach sechs Monaten bin ich bei meinem Zielgewicht. Das Team hat mich motiviert, auch wenn ich mal einen Durchhänger hatte. Das war mehr als nur ein Rezept."</p>
+        <p class="text-sm text-kapsel-text en">"After six months I hit my goal weight. The team kept me motivated through the low moments. It was more than just a prescription."</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SCIENCE SECTION
+     ═══════════════════════════════════════════════ -->
+<section id="wissenschaft" class="py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <div class="pill bg-kapsel-light text-kapsel-blue mb-4">
+        <span class="de">Die Wissenschaft</span><span class="en">The science</span>
+      </div>
+      <h2 class="text-3xl md:text-5xl mb-5">
+        <span class="de">Wie GLP-1 Wirkstoffe funktionieren</span>
+        <span class="en">How GLP-1 treatments work</span>
+      </h2>
+      <p class="text-lg text-kapsel-text mb-8">
+        <span class="de">Die Abnehmspritze ahmt ein körpereigenes Hormon nach, das an drei Stellen gleichzeitig wirkt - und genau deshalb so effektiv ist.</span>
+        <span class="en">GLP-1 medications mimic a natural hormone that works in three places at once - which is why they're so effective.</span>
+      </p>
+
+      <div class="space-y-5">
+        <div class="flex gap-4">
+          <div class="w-11 h-11 rounded-full bg-kapsel-pink/10 text-kapsel-pink grid place-items-center flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <div>
+            <h4 class="mb-1 de">Gehirn - weniger Hunger</h4>
+            <h4 class="mb-1 en">Brain - less hunger</h4>
+            <p class="text-sm text-kapsel-text de">Signalisiert dem Sättigungszentrum: Du bist satt. Heißhunger lässt nach.</p>
+            <p class="text-sm text-kapsel-text en">Signals the satiety centre: you're full. Cravings fade.</p>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <div class="w-11 h-11 rounded-full bg-kapsel-pink/10 text-kapsel-pink grid place-items-center flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <div>
+            <h4 class="mb-1 de">Magen - länger satt</h4>
+            <h4 class="mb-1 en">Stomach - fuller, longer</h4>
+            <p class="text-sm text-kapsel-text de">Verlangsamt die Magenentleerung. Sie essen kleinere Portionen und bleiben länger satt.</p>
+            <p class="text-sm text-kapsel-text en">Slows stomach emptying. Smaller portions keep you full longer.</p>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <div class="w-11 h-11 rounded-full bg-kapsel-pink/10 text-kapsel-pink grid place-items-center flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          </div>
+          <div>
+            <h4 class="mb-1 de">Bauchspeicheldrüse - stabiler Blutzucker</h4>
+            <h4 class="mb-1 en">Pancreas - stable blood sugar</h4>
+            <p class="text-sm text-kapsel-text de">Unterstützt die Insulin-Regulation und beugt Heißhungerattacken vor.</p>
+            <p class="text-sm text-kapsel-text en">Supports insulin regulation and prevents cravings spikes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-kapsel-light rounded-3xl p-8 border border-kapsel-line">
+      <div class="text-center mb-6">
+        <div class="text-6xl md:text-7xl font-extrabold text-kapsel-blue">20 %</div>
+        <p class="text-kapsel-text mt-2 de">durchschnittliche Gewichtsreduktion nach zwölf Monaten</p>
+        <p class="text-kapsel-text mt-2 en">average weight reduction after twelve months</p>
+      </div>
+
+      <div class="border-t border-kapsel-line pt-6 space-y-3 text-sm">
+        <div class="flex justify-between">
+          <span class="text-kapsel-text de">Studienteilnehmer:innen</span>
+          <span class="text-kapsel-text en">Trial participants</span>
+          <b class="text-kapsel-blue">2.539</b>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-kapsel-text de">Behandlungsdauer</span>
+          <span class="text-kapsel-text en">Treatment duration</span>
+          <b class="text-kapsel-blue">68 Wochen</b>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-kapsel-text de">Zulassung</span>
+          <span class="text-kapsel-text en">Approval</span>
+          <b class="text-kapsel-blue">EMA · BfArM</b>
+        </div>
+      </div>
+
+      <p class="text-xs text-kapsel-mid mt-6 de">Quelle: STEP-1 Studie, New England Journal of Medicine, 2021.</p>
+      <p class="text-xs text-kapsel-mid mt-6 en">Source: STEP-1 trial, New England Journal of Medicine, 2021.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     PRICING
+     ═══════════════════════════════════════════════ -->
+<section id="preise" class="py-20 bg-kapsel-light">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <div class="pill bg-white text-kapsel-blue border border-kapsel-line mb-4">
+        <span class="de">Transparente Preise</span><span class="en">Transparent pricing</span>
+      </div>
+      <h2 class="text-3xl md:text-5xl mb-4">
+        <span class="de">Was kostet die Behandlung?</span>
+        <span class="en">What does treatment cost?</span>
+      </h2>
+      <p class="text-lg text-kapsel-text">
+        <span class="de">Keine versteckten Gebühren. Keine Abos. Sie zahlen nur, wenn eine Behandlung medizinisch geeignet ist.</span>
+        <span class="en">No hidden fees. No subscriptions. You only pay if treatment is medically appropriate.</span>
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+
+      <!-- WEGOVY -->
+      <div class="bg-kapsel-blue text-white rounded-3xl p-8 relative">
+        <span class="absolute -top-3 left-1/2 -translate-x-1/2 pill bg-kapsel-pink text-white text-xs">
+          <span class="de">Am beliebtesten</span><span class="en">Most popular</span>
+        </span>
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <div class="text-xs text-white/60">Novo Nordisk</div>
+            <h3 class="text-2xl font-extrabold text-white">Wegovy</h3>
+            <p class="text-xs text-white/70 mt-1">Semaglutid · EMA-zugelassen</p>
+          </div>
+          <span class="pill bg-white/10 text-white text-xs">
+            <span class="de">Auf Lager</span><span class="en">In stock</span>
+          </span>
+        </div>
+        <div class="border-y border-white/15 py-4 space-y-2.5 text-sm mb-5">
+          <div class="flex justify-between items-baseline"><span class="text-white/85 de">0,25 mg · Einstieg</span><span class="text-white/85 en">0.25 mg · starter</span><span class="flex items-baseline gap-2"><b class="text-kapsel-pink">149 €</b><span class="text-xs text-white/60 line-through">169 €</span></span></div>
+          <div class="flex justify-between"><span class="text-white/85">0,5 mg</span><b class="text-white">169 €</b></div>
+          <div class="flex justify-between"><span class="text-white/85">1,0 mg</span><b class="text-white">169 €</b></div>
+          <div class="flex justify-between"><span class="text-white/85">1,7 mg</span><b class="text-white">235 €</b></div>
+          <div class="flex justify-between"><span class="text-white/85 de">2,4 mg · Ziel-Dosis</span><span class="text-white/85 en">2.4 mg · target dose</span><b class="text-white">275 €</b></div>
+        </div>
+        <a href="#bmi" class="block text-center font-bold rounded-full py-3.5 px-6 bg-kapsel-pink text-white hover:bg-white hover:text-kapsel-blue transition-colors">
+          <span class="de">Bin ich geeignet? →</span><span class="en">Am I eligible? →</span>
+        </a>
+      </div>
+
+      <!-- MOUNJARO -->
+      <div class="bg-white rounded-3xl p-8 border border-kapsel-line">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <div class="text-xs text-kapsel-mid">Eli Lilly</div>
+            <h3 class="text-2xl font-extrabold text-kapsel-blue">Mounjaro</h3>
+            <p class="text-xs text-kapsel-text mt-1">Tirzepatid · EMA-zugelassen</p>
+          </div>
+          <span class="pill bg-kapsel-light text-kapsel-blue text-xs">
+            <span class="de">Auf Lager</span><span class="en">In stock</span>
+          </span>
+        </div>
+        <div class="border-y border-kapsel-line py-4 space-y-2.5 text-sm mb-5">
+          <div class="flex justify-between items-baseline"><span class="text-kapsel-text de">2,5 mg · Einstieg</span><span class="text-kapsel-text en">2.5 mg · starter</span><span class="flex items-baseline gap-2"><b class="text-kapsel-pink">186 €</b><span class="text-xs text-kapsel-mid line-through">206 €</span></span></div>
+          <div class="flex justify-between"><span class="text-kapsel-text">5 mg</span><b class="text-kapsel-blue">277 €</b></div>
+          <div class="flex justify-between"><span class="text-kapsel-text">7,5 mg</span><b class="text-kapsel-blue">383 €</b></div>
+          <div class="flex justify-between"><span class="text-kapsel-text">10 mg</span><b class="text-kapsel-blue">383 €</b></div>
+          <div class="flex justify-between"><span class="text-kapsel-text">12,5 mg</span><b class="text-kapsel-blue">489 €</b></div>
+          <div class="flex justify-between"><span class="text-kapsel-text de">15 mg · Ziel-Dosis</span><span class="text-kapsel-text en">15 mg · target dose</span><b class="text-kapsel-blue">489 €</b></div>
+        </div>
+        <a href="#bmi" class="btn-primary w-full block text-center">
+          <span class="de">Bin ich geeignet? →</span><span class="en">Am I eligible? →</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Line-item transparency + 60-day MBG anchor -->
+    <div class="mt-8 grid md:grid-cols-3 gap-4">
+      <div class="bg-white rounded-2xl p-5 border border-kapsel-line text-center">
+        <div class="text-xs uppercase tracking-wider text-kapsel-mid mb-1 de">Rezeptgebühr (einmalig)</div>
+        <div class="text-xs uppercase tracking-wider text-kapsel-mid mb-1 en">Prescription fee (one-off)</div>
+        <div class="text-2xl font-extrabold text-kapsel-blue">32 €</div>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-kapsel-line text-center">
+        <div class="text-xs uppercase tracking-wider text-kapsel-mid mb-1 de">Versand (gekühlt)</div>
+        <div class="text-xs uppercase tracking-wider text-kapsel-mid mb-1 en">Shipping (refrigerated)</div>
+        <div class="text-2xl font-extrabold text-kapsel-blue">4,50 €</div>
+      </div>
+      <div class="bg-kapsel-pink/10 rounded-2xl p-5 border border-kapsel-pink/20 text-center">
+        <div class="text-xs uppercase tracking-wider text-kapsel-pink mb-1 de">Ernährungsberatung</div>
+        <div class="text-xs uppercase tracking-wider text-kapsel-pink mb-1 en">Nutrition plan</div>
+        <div class="text-sm text-kapsel-text font-bold de">Kostenlos inklusive</div>
+        <div class="text-sm text-kapsel-text font-bold en">Free, included</div>
+      </div>
+    </div>
+
+
+    <!-- tz65t6 promo strip -->
+    <div class="mt-6 bg-kapsel-pink/10 border border-kapsel-pink/20 rounded-2xl p-5 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+      <div class="flex-shrink-0 w-14 h-14 rounded-full bg-kapsel-pink text-white grid place-items-center font-extrabold text-lg">−20€</div>
+      <div class="flex-1">
+        <div class="font-bold text-kapsel-blue">
+          <span class="de">20 € Rabatt auf die Rezeptgebühr</span>
+          <span class="en">Save €20 on the prescription fee</span>
+        </div>
+        <div class="text-sm text-kapsel-text">
+          <span class="de">Code <b class="font-mono bg-white px-2 py-0.5 rounded text-kapsel-pink">tz65t6</b> - gilt bei Ihrer ersten Bestellung für Neukund:innen.</span>
+          <span class="en">Code <b class="font-mono bg-white px-2 py-0.5 rounded text-kapsel-pink">tz65t6</b> - valid on your first order for new patients.</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-center text-sm text-kapsel-text mt-8 max-w-2xl mx-auto">
+      <span class="de">Preise pro Pen, inkl. MwSt. Keine versteckten Gebühren. Keine Abos - Sie zahlen pro Rezept. Kosten werden in der Regel nicht von der gesetzlichen Krankenkasse übernommen.</span>
+      <span class="en">Prices per pen, incl. VAT. No hidden fees. No subscriptions - you pay per prescription. Costs are usually not covered by statutory health insurance.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     CLINICAL TEAM - with real photos
+     ═══════════════════════════════════════════════ -->
+<section id="team" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <div class="pill bg-kapsel-light text-kapsel-blue mb-4">
+        <span class="de">Lernen Sie unsere Expert:innen kennen</span>
+        <span class="en">Meet our experts</span>
+      </div>
+      <h2 class="text-3xl md:text-5xl mb-4">
+        <span class="de">Expertise, der Sie vertrauen können</span>
+        <span class="en">Expertise you can trust</span>
+      </h2>
+      <p class="text-lg text-kapsel-text">
+        <span class="de">Ein interdisziplinäres Team aus Ärzt:innen, Apotheker:innen, Ernährungsfachleuten und Therapeut:innen begleitet Ihre Behandlung.</span>
+        <span class="en">An interdisciplinary team of doctors, pharmacists, nutrition experts and therapists supports your treatment.</span>
+      </p>
+    </div>
+
+    <div class="relative">
+      <button type="button" onclick="scrollTeam(-1)" class="carousel-arrow carousel-prev" aria-label="Previous">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <button type="button" onclick="scrollTeam(1)" class="carousel-arrow carousel-next" aria-label="Next">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <div id="team-carousel" class="team-track flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 -mx-4 px-4">
+
+      <div class="team-card bg-white rounded-3xl p-5 border border-kapsel-line snap-start flex-shrink-0">
+        <img src="https://framerusercontent.com/images/xSyL4qeMNhoDaJ6IqegCapPERq0.jpg" alt="Abdal Alvi" class="expert-photo mb-4" loading="lazy" />
+        <h4 class="text-lg">Abdal Alvi</h4>
+        <p class="text-sm text-kapsel-pink font-bold de">Chief Clinical Officer</p>
+        <p class="text-sm text-kapsel-pink font-bold en">Chief Clinical Officer</p>
+        <p class="text-xs text-kapsel-text mt-2 de">Klinische Gesamtleitung und Sicherheit der Behandlungsprotokolle.</p>
+        <p class="text-xs text-kapsel-text mt-2 en">Clinical oversight and safety of treatment protocols.</p>
+      </div>
+
+      <div class="team-card bg-white rounded-3xl p-5 border border-kapsel-line snap-start flex-shrink-0">
+        <img src="https://framerusercontent.com/images/RNaBwDhYhVnUAPb2oZse08IIyI.png" alt="Rebekah Parker" class="expert-photo mb-4" loading="lazy" />
+        <h4 class="text-lg">Rebekah Parker</h4>
+        <p class="text-sm text-kapsel-pink font-bold de">Fachkrankenpflegerin GLP-1 · Verschreibend</p>
+        <p class="text-sm text-kapsel-pink font-bold en">Specialist GLP-1 Nurse Prescriber</p>
+        <p class="text-xs text-kapsel-text mt-2 de">Spezialisiert auf die Einleitung und Dosisanpassung von GLP-1 Therapien.</p>
+        <p class="text-xs text-kapsel-text mt-2 en">Specialises in starting and titrating GLP-1 therapy.</p>
+      </div>
+
+      <div class="team-card bg-white rounded-3xl p-5 border border-kapsel-line snap-start flex-shrink-0">
+        <img src="https://framerusercontent.com/images/Kz4rVTIGjjV0aeSqcuJWyfbwNQ.png" alt="Laura Perez" class="expert-photo mb-4" loading="lazy" />
+        <h4 class="text-lg">Laura Perez</h4>
+        <p class="text-sm text-kapsel-pink font-bold de">Leitung klinische Ernährung</p>
+        <p class="text-sm text-kapsel-pink font-bold en">Clinical Nutrition Lead</p>
+        <p class="text-xs text-kapsel-text mt-2 de">Erstellt individuelle Ernährungspläne für nachhaltige Ergebnisse.</p>
+        <p class="text-xs text-kapsel-text mt-2 en">Builds personalised nutrition plans for sustainable results.</p>
+      </div>
+
+      <div class="team-card bg-white rounded-3xl p-5 border border-kapsel-line snap-start flex-shrink-0">
+        <img src="https://framerusercontent.com/images/6Ww3dIbkpH0qP3xT1UtKkdre2Y.jpg" alt="Diane Glancy" class="expert-photo mb-4" loading="lazy" />
+        <h4 class="text-lg">Diane Glancy</h4>
+        <p class="text-sm text-kapsel-pink font-bold de">KVT-Therapeutin</p>
+        <p class="text-sm text-kapsel-pink font-bold en">CBT Therapist</p>
+        <p class="text-xs text-kapsel-text mt-2 de">Unterstützt bei Essverhalten und der Bewältigung emotionaler Auslöser.</p>
+        <p class="text-xs text-kapsel-text mt-2 en">Supports eating behaviour and managing emotional triggers.</p>
+      </div>
+
+      <div class="team-card bg-white rounded-3xl p-5 border border-kapsel-line snap-start flex-shrink-0">
+        <img src="https://framerusercontent.com/images/w8JJWJhTnOkrRMNHYwXc96s7ONo.jpg" alt="Aamina Rafiq" class="expert-photo mb-4" loading="lazy" />
+        <h4 class="text-lg">Aamina Rafiq</h4>
+        <p class="text-sm text-kapsel-pink font-bold de">Verantwortliche Apothekerin</p>
+        <p class="text-sm text-kapsel-pink font-bold en">Superintendent Pharmacist</p>
+        <p class="text-xs text-kapsel-text mt-2 de">Verantwortlich für die sichere Zubereitung und den Versand Ihrer Medikamente.</p>
+        <p class="text-xs text-kapsel-text mt-2 en">Responsible for safe preparation and shipment of your medication.</p>
+      </div>
+
+      <div class="team-card bg-white rounded-3xl p-5 border border-kapsel-line snap-start flex-shrink-0">
+        <img src="https://framerusercontent.com/images/Yj5RfbzWxXC87GLmDSmMaQKC9c.jpg" alt="Ayisha Mushtaq" class="expert-photo mb-4" loading="lazy" />
+        <h4 class="text-lg">Ayisha Mushtaq</h4>
+        <p class="text-sm text-kapsel-pink font-bold de">Ernährungsberaterin</p>
+        <p class="text-sm text-kapsel-pink font-bold en">Nutritionist</p>
+        <p class="text-xs text-kapsel-text mt-2 de">Praktische Ernährungsberatung im Alltag - kein Verzicht, sondern Balance.</p>
+        <p class="text-xs text-kapsel-text mt-2 en">Practical everyday nutrition advice - balance, not deprivation.</p>
+      </div>
+
+      <div class="team-card bg-white rounded-3xl p-5 border border-kapsel-line snap-start flex-shrink-0">
+        <img src="https://framerusercontent.com/images/dwdZtvq18R0FiVW8NtM1IdtXn4w.jpg" alt="Jane O'Connell" class="expert-photo mb-4" loading="lazy" />
+        <h4 class="text-lg">Jane O'Connell</h4>
+        <p class="text-sm text-kapsel-pink font-bold de">Diätassistentin</p>
+        <p class="text-sm text-kapsel-pink font-bold en">Dietitian</p>
+        <p class="text-xs text-kapsel-text mt-2 de">Evidenzbasierte Ernährungstherapie während und nach der GLP-1 Behandlung.</p>
+        <p class="text-xs text-kapsel-text mt-2 en">Evidence-based dietary therapy during and after GLP-1 treatment.</p>
+      </div>
+
+      <div class="team-card bg-white rounded-3xl p-5 border border-kapsel-line snap-start flex-shrink-0">
+        <img src="https://framerusercontent.com/images/5X6oxVsZXhhHZm0Q9O4vTZLZYIk.png" alt="Richard Wood" class="expert-photo mb-4" loading="lazy" />
+        <h4 class="text-lg">Richard Wood</h4>
+        <p class="text-sm text-kapsel-pink font-bold de">Apotheker</p>
+        <p class="text-sm text-kapsel-pink font-bold en">Pharmacist</p>
+        <p class="text-xs text-kapsel-text mt-2 de">Klinische Prüfung der Verordnungen und Beratung zu Wechselwirkungen.</p>
+        <p class="text-xs text-kapsel-text mt-2 en">Clinical checks of prescriptions and advice on interactions.</p>
+      </div>
+
+      <div class="team-card bg-white rounded-3xl p-5 border border-kapsel-line snap-start flex-shrink-0">
+        <img src="https://framerusercontent.com/images/3E63q6Oe8QnWKzSrEIBpqLXxdU.png" alt="Zahra Qureshi" class="expert-photo mb-4" loading="lazy" />
+        <h4 class="text-lg">Zahra Qureshi</h4>
+        <p class="text-sm text-kapsel-pink font-bold de">Apothekerin</p>
+        <p class="text-sm text-kapsel-pink font-bold en">Pharmacist</p>
+        <p class="text-xs text-kapsel-text mt-2 de">Ihre Ansprechpartnerin für alle Fragen rund um Medikation und Lieferung.</p>
+        <p class="text-xs text-kapsel-text mt-2 en">Your point of contact for all medication and delivery questions.</p>
+      </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FAQ
+     ═══════════════════════════════════════════════ -->
+<section id="faq" class="py-20 bg-kapsel-light">
+  <div class="max-w-3xl mx-auto px-4">
+    <div class="text-center mb-10">
+      <div class="pill bg-white text-kapsel-blue border border-kapsel-line mb-4">FAQ</div>
+      <h2 class="text-3xl md:text-5xl mb-4">
+        <span class="de">Häufige Fragen</span><span class="en">Frequently asked questions</span>
+      </h2>
+    </div>
+
+    <div class="space-y-3">
+      <details class="bg-white rounded-2xl p-5 border border-kapsel-line">
+        <summary class="flex justify-between items-center cursor-pointer font-bold text-kapsel-blue">
+          <span class="de">Wie schnell wird meine Bestellung geprüft?</span>
+          <span class="en">How fast is my order checked?</span>
+          <svg class="chev w-5 h-5 text-kapsel-pink" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <p class="mt-3 text-sm text-kapsel-text de">In der Regel innerhalb von 24-48 Stunden nach Einreichen der Beratung. Ihre Abnehmspritze erreicht Sie anschließend meist innerhalb von zwei Werktagen.</p>
+        <p class="mt-3 text-sm text-kapsel-text en">Usually within 24-48 hours after submitting the consultation. Your weight loss jab typically arrives within two working days after that.</p>
+      </details>
+
+      <details class="bg-white rounded-2xl p-5 border border-kapsel-line">
+        <summary class="flex justify-between items-center cursor-pointer font-bold text-kapsel-blue">
+          <span class="de">Ist die Behandlung sicher?</span>
+          <span class="en">Is treatment safe?</span>
+          <svg class="chev w-5 h-5 text-kapsel-pink" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <p class="mt-3 text-sm text-kapsel-text de">Ja. Wir verschreiben nur EMA-zugelassene Wirkstoffe (Semaglutid, Tirzepatid) und jede Behandlung wird individuell von einer approbierten Ärztin bzw. einem Arzt geprüft.</p>
+        <p class="mt-3 text-sm text-kapsel-text en">Yes. We prescribe only EMA-approved medications (semaglutide, tirzepatide). Each treatment is reviewed individually by a licensed physician.</p>
+      </details>
+
+      <details class="bg-white rounded-2xl p-5 border border-kapsel-line">
+        <summary class="flex justify-between items-center cursor-pointer font-bold text-kapsel-blue">
+          <span class="de">Gibt es Nebenwirkungen?</span>
+          <span class="en">Are there side effects?</span>
+          <svg class="chev w-5 h-5 text-kapsel-pink" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <p class="mt-3 text-sm text-kapsel-text de">Häufige, meist milde Nebenwirkungen sind Übelkeit oder Verdauungsbeschwerden, die nach den ersten Wochen meist abklingen. Ihr:e Ärzt:in bespricht Risiken individuell mit Ihnen.</p>
+        <p class="mt-3 text-sm text-kapsel-text en">Common mild side effects include nausea or digestive issues, which usually subside after the first weeks. Your doctor will review risks with you individually.</p>
+      </details>
+
+      <details class="bg-white rounded-2xl p-5 border border-kapsel-line">
+        <summary class="flex justify-between items-center cursor-pointer font-bold text-kapsel-blue">
+          <span class="de">Kann ich jederzeit kündigen?</span>
+          <span class="en">Can I cancel anytime?</span>
+          <svg class="chev w-5 h-5 text-kapsel-pink" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <p class="mt-3 text-sm text-kapsel-text de">Ja. Unser monatlicher Plan ist jederzeit pausier- oder kündbar - ohne versteckte Gebühren.</p>
+        <p class="mt-3 text-sm text-kapsel-text en">Yes. Our monthly plan can be paused or cancelled anytime - no hidden fees.</p>
+      </details>
+
+      <details class="bg-white rounded-2xl p-5 border border-kapsel-line">
+        <summary class="flex justify-between items-center cursor-pointer font-bold text-kapsel-blue">
+          <span class="de">Wird die Behandlung von der Krankenkasse übernommen?</span>
+          <span class="en">Is treatment covered by insurance?</span>
+          <svg class="chev w-5 h-5 text-kapsel-pink" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <p class="mt-3 text-sm text-kapsel-text de">In der Regel nicht. GLP-1 Wirkstoffe sind in Deutschland für Adipositas meist nicht kassenerstattungsfähig. Einige private Kassen übernehmen Teilkosten - bitte klären Sie das individuell.</p>
+        <p class="mt-3 text-sm text-kapsel-text en">Usually not. GLP-1 treatments for obesity are typically not covered by statutory insurance in Germany. Some private insurers may cover part - please check individually.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FINAL CTA
+     ═══════════════════════════════════════════════ -->
+<section id="start" class="py-24 bg-kapsel-blue text-white">
+  <div class="max-w-4xl mx-auto px-4 text-center">
+    <h2 class="text-4xl md:text-6xl text-white mb-6">
+      <span class="de">Bereit für den nächsten Schritt?</span>
+      <span class="en">Ready for the next step?</span>
+    </h2>
+    <p class="text-xl text-white/80 mb-10 max-w-2xl mx-auto">
+      <span class="de">In 60 Sekunden erfahren Sie, ob eine Behandlung für Sie geeignet ist - geprüft vom selben Team aus Ärzt:innen, Apotheker:innen und Verhaltens­therapeut:innen, das Sie anschließend betreut.</span>
+      <span class="en">In 60 seconds find out if treatment is right for you - reviewed by the same team of physicians, pharmacists and a CBT therapist who will look after you afterwards.</span>
+    </p>
+    <a href="#bmi" class="inline-block bg-kapsel-pink text-white font-bold px-10 py-5 rounded-full text-lg hover:bg-white hover:text-kapsel-blue transition-colors">
+      <span class="de">Bin ich geeignet? →</span>
+      <span class="en">Am I eligible? →</span>
+    </a>
+    <div class="mt-6 text-sm text-white/60">
+      <span class="de">60 Sekunden · Kostenlos · Kostenlose Ernährungsberatung inklusive</span>
+      <span class="en">60 seconds · Free · Free nutritional consultation included</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════ -->
+<footer class="bg-white border-t border-kapsel-line py-14">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="grid md:grid-cols-4 gap-10 mb-10">
+      <div>
+        <div class="flex items-center gap-2.5 mb-4">
+          <svg width="28" height="28" viewBox="0 0 40 40"><rect x="2" y="14" width="24" height="12" rx="6" fill="#ff0d7b"/><rect x="14" y="2" width="12" height="24" rx="6" fill="#ff0d7b"/><rect x="14" y="14" width="24" height="12" rx="6" fill="#211e5e"/><rect x="14" y="14" width="12" height="24" rx="6" fill="#211e5e"/></svg>
+          <span class="font-extrabold text-lg text-kapsel-blue">kapsel</span>
+        </div>
+        <p class="text-sm text-kapsel-text de">Medizinisch begleitetes Abnehmen in Deutschland.</p>
+        <p class="text-sm text-kapsel-text en">Doctor-led weight loss in Germany.</p>
+      </div>
+      <div>
+        <h5 class="text-sm mb-3 de">Behandlung</h5>
+        <h5 class="text-sm mb-3 en">Treatment</h5>
+        <ul class="space-y-2 text-sm text-kapsel-text">
+          <li><a href="#" class="hover:text-kapsel-pink de">Abnehmen</a><a href="#" class="hover:text-kapsel-pink en">Weight loss</a></li>
+          <li><a href="#so-funktionierts" class="hover:text-kapsel-pink de">So funktioniert es</a><a href="#so-funktionierts" class="hover:text-kapsel-pink en">How it works</a></li>
+          <li><a href="#preise" class="hover:text-kapsel-pink de">Preise</a><a href="#preise" class="hover:text-kapsel-pink en">Pricing</a></li>
+          <li><a href="#faq" class="hover:text-kapsel-pink">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="text-sm mb-3 de">Unternehmen</h5>
+        <h5 class="text-sm mb-3 en">Company</h5>
+        <ul class="space-y-2 text-sm text-kapsel-text">
+          <li><a href="#" class="hover:text-kapsel-pink de">Über uns</a><a href="#" class="hover:text-kapsel-pink en">About</a></li>
+          <li><a href="#team" class="hover:text-kapsel-pink de">Unser Team</a><a href="#team" class="hover:text-kapsel-pink en">Our team</a></li>
+          <li><a href="#" class="hover:text-kapsel-pink de">Kontakt</a><a href="#" class="hover:text-kapsel-pink en">Contact</a></li>
+          <li><a href="#" class="hover:text-kapsel-pink de">Impressum</a><a href="#" class="hover:text-kapsel-pink en">Imprint</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="text-sm mb-3 de">Rechtliches</h5>
+        <h5 class="text-sm mb-3 en">Legal</h5>
+        <ul class="space-y-2 text-sm text-kapsel-text">
+          <li><a href="#" class="hover:text-kapsel-pink de">Datenschutz</a><a href="#" class="hover:text-kapsel-pink en">Privacy</a></li>
+          <li><a href="#" class="hover:text-kapsel-pink">AGB</a></li>
+          <li><a href="#" class="hover:text-kapsel-pink">Cookies</a></li>
+          <li><a href="#" class="hover:text-kapsel-pink de">Widerrufsrecht</a><a href="#" class="hover:text-kapsel-pink en">Right of withdrawal</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-8 border-t border-kapsel-line flex flex-col md:flex-row justify-between gap-4 text-xs text-kapsel-text">
+      <div>© 2026 Simple Online Healthcare (t/a Kapsel) Ltd. · <span class="de">Alle Rechte vorbehalten.</span><span class="en">All rights reserved.</span></div>
+      <div class="flex items-center gap-4">
+        <span class="pill bg-kapsel-light">CQC registered</span>
+        <span class="pill bg-kapsel-light">GPhC pharmacy</span>
+        <span class="pill bg-kapsel-light">LegitScript</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function setLang(l) {
+    document.body.dataset.lang = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.classList.toggle('opacity-100', b.dataset.l === l);
+      b.classList.toggle('opacity-60', b.dataset.l !== l);
+      b.classList.toggle('font-bold', b.dataset.l === l);
+    });
+  }
+  setLang('de');
+
+  function calcBmi() {
+    const h = parseFloat(document.getElementById('height').value) / 100;
+    const w = parseFloat(document.getElementById('weight').value);
+    if (!h || !w) return;
+    const bmi = w / (h * h);
+    document.getElementById('bmiValue').textContent = bmi.toFixed(1).replace('.', ',');
+
+    const cat = document.getElementById('bmiCat');
+    const msg = document.getElementById('bmiMsg');
+    const isDe = document.body.dataset.lang === 'de';
+
+    let catText, msgText;
+    if (bmi < 18.5) {
+      catText = isDe ? 'Untergewicht' : 'Underweight';
+      msgText = isDe ? 'Ihr BMI liegt unter dem Bereich, in dem wir eine Abnehmbehandlung empfehlen.' : 'Your BMI is below the range where we recommend weight loss treatment.';
+    } else if (bmi < 25) {
+      catText = isDe ? 'Normalgewicht' : 'Normal weight';
+      msgText = isDe ? 'Ihr BMI liegt im Normalbereich. Eine Behandlung ist medizinisch meist nicht angezeigt.' : 'Your BMI is in the normal range. Treatment is typically not medically indicated.';
+    } else if (bmi < 30) {
+      catText = isDe ? 'Übergewicht' : 'Overweight';
+      msgText = isDe ? 'Ihr BMI liegt im Bereich, in dem eine GLP-1 Behandlung medizinisch sinnvoll sein kann. Starten Sie die Beratung für eine persönliche Einschätzung.' : 'Your BMI is in a range where GLP-1 treatment may be medically appropriate. Start the consultation for a personal assessment.';
+    } else {
+      catText = isDe ? 'Adipositas' : 'Obese';
+      msgText = isDe ? 'Ihr BMI zeigt Adipositas. Eine medikamentöse Therapie ist hier besonders wirksam - starten Sie jetzt die Beratung.' : 'Your BMI indicates obesity. Medication therapy is especially effective here - start the consultation now.';
+    }
+    cat.textContent = catText;
+    msg.textContent = msgText;
+  }
+
+  /* ─── Team carousel ─── */
+  function scrollTeam(dir) {
+    const track = document.getElementById('team-carousel');
+    if (!track) return;
+    const card = track.querySelector('.team-card');
+    const scrollAmount = (card ? card.offsetWidth : 280) + 24; // card + gap
+    track.scrollBy({ left: scrollAmount * dir, behavior: 'smooth' });
+  }
+
+  /* ─── Weight-loss slider ─── */
+  const WEIGHT_LOSS_PCT = 0.20; // v1 claim: up to 20 %
+  let unit = 'kg';
+  const kgToLb = kg => kg * 2.20462;
+  const fmt = n => n.toFixed(1).replace('.', ',');
+
+  function updateSlider() {
+    const slider = document.getElementById('weight-slider');
+    if (!slider) return;
+    const startKg = parseFloat(slider.value);
+    const targetKg = startKg * (1 - WEIGHT_LOSS_PCT);
+    const lossKg   = startKg - targetKg;
+
+    // Fill track with pink up to current value
+    const pct = ((startKg - 40) / (200 - 40)) * 100;
+    slider.style.background =
+      `linear-gradient(to right, #ff0d7b 0%, #ff0d7b ${pct}%, #e7e7ec ${pct}%, #e7e7ec 100%)`;
+
+    const cur = document.getElementById('current-weight');
+    const tgt = document.getElementById('target-weight');
+    const los = document.getElementById('weight-loss');
+
+    if (unit === 'kg') {
+      cur.textContent = `${Math.round(startKg)} kg`;
+      tgt.textContent = `${fmt(targetKg)} kg`;
+      los.textContent = `${fmt(lossKg)} kg`;
+    } else {
+      cur.textContent = `${Math.round(kgToLb(startKg))} lbs`;
+      tgt.textContent = `${fmt(kgToLb(targetKg))} lbs`;
+      los.textContent = `${fmt(kgToLb(lossKg))} lbs`;
+    }
+  }
+
+  function setUnit(u) {
+    unit = u;
+    document.getElementById('unit-kg').classList.toggle('active', u === 'kg');
+    document.getElementById('unit-lb').classList.toggle('active', u === 'lb');
+    updateSlider();
+  }
+
+  const _slider = document.getElementById('weight-slider');
+  if (_slider) {
+    _slider.addEventListener('input', updateSlider);
+    updateSlider();
+  }
+</script>
+</body>
+</html>
